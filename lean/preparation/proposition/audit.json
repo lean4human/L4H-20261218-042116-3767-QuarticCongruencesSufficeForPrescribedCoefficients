@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite fields are nontrivial, so q is at least two. The dimension hypothesis fixes the extension degree throughout the claim.",
+      "clause": "quartic-domain",
+      "conclusion": "A degree-four extension of a field of size q has q⁴ elements and realizes the paper's F_{q⁴} over F_q up to isomorphism over the base.",
+      "definitions": "A finite field K has prime-power cardinality and Nat.card K identifies it with q. Module.finrank K L expresses the degree of the finite field extension.",
+      "dependencies": "The identification uses finite-field cardinality and uniqueness over the base field. It preserves field operations, trace, norm and the Frobenius span.",
+      "hypotheses": "The Field, Finite and Algebra instances supply an embedding of the base field into the finite extension, with dimension fixed at four.",
+      "nonvacuity": "For K = F₅ and L = F₆₂₅, the base field has size five and the extension has dimension four.",
+      "quantifiers": "The universal field binders and cardinality implication cover every finite base field of prime-power size and every presentation of its degree-four extension. The witness may depend on all these inputs.",
+      "scope_and_credit": "Chatterjee, Sharma and Tiwari fix the extension degree at four in arXiv:2501.04999v3, §5, first bullet, p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A size divisible by three fails the hypothesis. The size five has residue two and satisfies it.",
+      "clause": "congruence-modulo-three",
+      "conclusion": "The implication asks for a witness at every admitted size and ensures that the required multiplicative order is an exact integer quotient.",
+      "definitions": "Natural-number remainder one modulo three expresses q⁴ congruent to one modulo three, equivalently 3 divides q⁴ − 1.",
+      "dependencies": "This uses the natural-number remainder expression in Target.lean and the divisibility formulation in Lemma 4.12.",
+      "hypotheses": "The hypothesis is on q⁴. Both nonzero residue classes of q modulo three satisfy it.",
+      "nonvacuity": "At q = 5, q⁴ = 625 and the remainder of 625 modulo three is one.",
+      "quantifiers": "The remainder condition restricts the universally quantified base size before any coefficient pair is chosen.",
+      "scope_and_credit": "The condition appears in §5, first bullet, p. 17. The preceding necessary-condition citation is §4.3, Lemma 4.12, p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes even sizes and sizes congruent to three modulo four. The smallest admissible prime power is five.",
+      "clause": "congruence-modulo-four",
+      "conclusion": "For every admitted size, the target goes on to require a witness for each permitted coefficient pair.",
+      "definitions": "Natural-number remainder one modulo four is exactly q congruent to one modulo four.",
+      "dependencies": "The target uses the natural-number remainder directly. The paper's quartic necessity statement records the same condition.",
+      "hypotheses": "This is the second size hypothesis and applies to q. Both size hypotheses must hold.",
+      "nonvacuity": "At q = 5 the remainder modulo four is one, and the modulo-three condition also holds.",
+      "quantifiers": "The condition restricts each candidate base size independently of the field elements chosen as coefficients.",
+      "scope_and_credit": "The condition appears in §5, first bullet, p. 17, and in the prior §4.3, Lemma 4.12, p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero linear coefficient is allowed. A nonzero constant coefficient is necessary for an irreducible quartic with a nonzero root and makes division by b valid.",
+      "clause": "all-coefficient-pairs",
+      "conclusion": "The same witness x must meet the order, inverse-trace, norm and span conditions for the chosen pair.",
+      "definitions": "For a field, F_q^× is precisely the set of its nonzero elements, represented by b : K with b ≠ 0.",
+      "dependencies": "The opening of §4 explicitly gives a ∈ F_q and b ∈ F_q^× with inverse trace ab⁻¹ and norm b.",
+      "hypotheses": "The only coefficient-side precondition is b ≠ 0. The theorem quantifies over all a, including a = 0.",
+      "nonvacuity": "The fixed upstream counterexample specializes to the allowed pair a = 0 and b = 3 in F₅.",
+      "quantifiers": "The universal binders for a and b precede the existential binder for x. Each ordered pair is prescribed independently.",
+      "scope_and_credit": "The coefficient quantifiers come from §4's opening formulation and give the universal reading of the first §5 bullet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence includes a = 0. Since b is nonzero, the norm condition keeps x nonzero and the inverse-trace identity can be solved for Tr(x⁻¹).",
+      "clause": "irreducible-quartic-and-coefficient-sign",
+      "conclusion": "The dimension condition therefore gives a monic irreducible minimal polynomial of degree four. Its linear coefficient is −Norm(x)Tr(x⁻¹) = −a, and its constant coefficient is Norm(x) = b.",
+      "definitions": "In the paper's signed coefficient notation the quartic has linear coefficient (−1)³a = −a and constant coefficient (−1)⁴b = b.",
+      "dependencies": "The polynomial correspondence uses the degree argument in §3.1 and the signed coefficient formula of Lemma 3.1, p. 5.",
+      "hypotheses": "The span has dimension three. An element in a proper subfield of a quartic extension has degree one or two and its conjugates span a space of dimension at most two.",
+      "nonvacuity": "At the admissible input (q,a,b) = (5,0,3), the signs prescribe linear coefficient zero and constant coefficient three. The upstream obstruction rules out the required witness.",
+      "quantifiers": "After fixing the field and the pair a,b, a single x gives the required quartic through its minimal polynomial. Conversely, a root of any qualifying quartic supplies that witness.",
+      "scope_and_credit": "This covers exactly the degree-four polynomial in arXiv:2501.04999v3, §5, first bullet, p. 17, with the paper's signs retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every admissible size is at least five, so the required order is at least 208. The prescribed nonzero norm also forces x ≠ 0.",
+      "clause": "multiplicative-order",
+      "conclusion": "The target imposes equality of orders, which is the defining 3-primitivity condition for the root.",
+      "definitions": "The source defines r-primitive by multiplicative order (q^m − 1)/r. Here r = 3 and m = 4.",
+      "dependencies": "The paper's §1 gives the order definition. The target expresses it with orderOf on the element of the finite field.",
+      "hypotheses": "The field L has q⁴ elements and the first congruence makes division by three exact.",
+      "nonvacuity": "At q = 5 the required order is (625 − 1)/3 = 208, exactly the order excluded with inverse trace zero and norm three.",
+      "quantifiers": "The order is a property of the single x chosen after fixing q and both coefficients.",
+      "scope_and_credit": "This is the 3-primitive component of the first §5 bullet, specialized to a quartic extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a = 0 the condition is inverse trace zero. The equation still permits all a in the base field.",
+      "clause": "inverse-trace",
+      "conclusion": "Together with Norm(x) = b, the trace identity makes the degree-one coefficient −a by the quartic coefficient formula.",
+      "definitions": "Algebra.trace K L is the relative trace L to K, and its argument is the multiplicative inverse of x. In a field, a/b equals a multiplied by b⁻¹.",
+      "dependencies": "Lemma 3.1 and the start of §4 give this identity. The upstream proof specializes it to the Frobenius sum of x⁻¹ and its fifth, twenty-fifth and one-hundred-twenty-fifth powers.",
+      "hypotheses": "The prescribed b is nonzero. The norm equation makes x nonzero, as required for the coefficient identity.",
+      "nonvacuity": "The q = 5 obstruction uses trace zero for the inverse, with b = 3 and required order 208.",
+      "quantifiers": "The trace condition uses the same existential x as the order, norm and span conditions and the previously fixed a,b.",
+      "scope_and_credit": "The trace condition is the element formulation of the first bullet's linear coefficient, using the paper's own §3.1 and §4 correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed value b = 1 is included. A zero norm cannot solve the equation for an allowed b.",
+      "clause": "relative-norm",
+      "conclusion": "The constant term of the quartic minimal polynomial is (−1)⁴ times this norm, so it is exactly b.",
+      "definitions": "Algebra.norm K gives the field norm from L to K. For a quartic extension it equals the product of the four Frobenius conjugates.",
+      "dependencies": "The conversion uses the standard finite-field norm and the signed polynomial convention in Lemma 3.1 and the opening of §4.",
+      "hypotheses": "The same hypotheses ensure b ∈ K is nonzero and L has degree four over K.",
+      "nonvacuity": "The F₆₂₅/F₅ specialization requires norm three. The upstream proof writes this as x¹⁵⁶ = 3 because 1 + 5 + 25 + 125 = 156.",
+      "quantifiers": "The equation imposes the already selected b on the common witness x for that pair.",
+      "scope_and_credit": "This is the constant-coefficient condition of the quartic question in the first §5 bullet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated iterates are harmless for a span. In a proper subfield of degree at most two the resulting dimension is at most two, which excludes a witness there.",
+      "clause": "frobenius-span",
+      "conclusion": "Dimension three equals m − k for (m,k) = (4,1), which gives exactly 1-normality.",
+      "definitions": "The indices in Fin 4 are 0, 1, 2 and 3. Set.range gives the four listed q-Frobenius iterates, and Module.finrank is the base-field dimension of their span.",
+      "dependencies": "The paper's §1 defines k-normality by this span dimension, and §3.1 relates it to the degree of the minimal polynomial.",
+      "hypotheses": "The cardinality hypothesis identifies q with the size of K, so raising to q is the Frobenius over K. The extension degree is four.",
+      "nonvacuity": "The dimensions and field sizes are consistent at q = 5. The fixed upstream obstruction already contradicts order, trace and norm before the span condition is used.",
+      "quantifiers": "The dimension condition is imposed on the same existential witness x for the chosen field and pair.",
+      "scope_and_credit": "This verifies the 1-normal part of the quartic question in §5, first bullet, p. 17.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c6b634d03622ca56dded4cb136a65bf5c72577250c50fb466b6844ffb23a9a21",
+  "repository": "lean4human/L4H-20261218-042116-3767-QuarticCongruencesSufficeForPrescribedCoefficients",
+  "reviewer_operation": "site-review-SrlCb7xueyKbjlL_A1BKCYP7Oa3A-i6yezwj_Ino-MU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine anchors account for the base field and extension, both size congruences, both coefficient quantifiers, the signed quartic correspondence and each of the four conditions on a common root. Section 5, first bullet, p. 17 gives the question, §4.3 Lemma 4.12 on the same page gives the preceding necessary conditions, and §3.1 Lemma 3.1 and the opening of §4 justify the coefficient translation. The body of the frozen target is identical to the body of the fixed upstream claim. Its q = 5, (a,b) = (0,3) refutation reduces order 208, norm three and inverse trace zero to an element z = (x⁻¹)⁴ of order 52. In characteristic five the reduced equations give (z + 2)(z⁴ + z² + 1) = 0, hence z⁴ = 1 or z⁶ = 1. Both contradict order 52. This covers the universal sufficiency question at degree four.",
+  "source_digest": "429d80cbcf942b4639791dce08a0e02d41f789bdfc01f95236bfacd98420139f",
+  "target_id": "proposition"
+}
